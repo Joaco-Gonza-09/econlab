@@ -27,6 +27,11 @@ It allows users to explore core microeconomic concepts through dynamic graphs, s
 - Understand how responsiveness affects market outcomes
 - Connect elasticity to tax incidence
 
+### ⚡ Shock Simulator
+- Explore shifts in demand and supply
+- Compare original and new equilibrium
+- Understand how shocks affect prices and quantities
+
 ---
 
 ## Future Improvements
