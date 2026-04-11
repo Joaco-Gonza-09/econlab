@@ -158,9 +158,10 @@ if deadweight_loss > 0:
     st.info("Because the tax reduces quantity traded, the market loses some total welfare.")
 else:
     st.info("With zero tax, there is no deadweight loss.")
+
 st.markdown("---")
 st.subheader("Next Step")
 st.write("Compare taxes with another common intervention: price controls.")
-st.page_link("pages/3_price_controls.py", label="Go to Price Controls", icon="🏷️")
+st.page_link("pages/3_Price_Controls.py", label="Go to Price Controls", icon="🏷️")
 
 st.caption("EconLab • Interactive Economics Simulator")
