@@ -166,8 +166,9 @@ else:
     st.write(
         "When both demand and supply shift at the same time, the final effect depends on the size and direction of each shock."
     )
+
 st.markdown("---")
 st.subheader("Explore More")
-st.page_link("pages/1_supply_and_demand.py", label="Back to Supply and Demand", icon="📉")
+st.page_link("pages/1_Supply_and_Demand.py", label="Back to Supply and Demand", icon="📉")
 
 st.caption("EconLab • Interactive Economics Simulator")
