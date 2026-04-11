@@ -15,9 +15,17 @@ d = st.slider("Supply slope", 0.1, 5.0, 1.0)
 # equilibrium
 p_eq = (a - c) / (b + d)
 q_eq = a - b * p_eq
+# surplus calculations
+demand_intercept_price = a / b
+supply_intercept_price = -c / d
+
+consumer_surplus = 0.5 * q_eq * (demand_intercept_price - p_eq)
+producer_surplus = 0.5 * q_eq * (p_eq - supply_intercept_price)
 
 st.write(f"Equilibrium Price: {p_eq:.2f}")
 st.write(f"Equilibrium Quantity: {q_eq:.2f}")
+st.write(f"**Consumer Surplus:** {consumer_surplus:.2f}")
+st.write(f"**Producer Surplus:** {producer_surplus:.2f}")
 
 # graph
 prices = np.linspace(0, p_eq * 2, 100)
@@ -36,6 +44,23 @@ ax.annotate(
     xytext=(10, 10),
     ha="left"
 )
+# shade consumer surplus
+ax.fill_between(
+    [0, q_eq],
+    [demand_intercept_price, p_eq],
+    [p_eq, p_eq],
+    alpha=0.3,
+    label="Consumer Surplus"
+)
+
+# shade producer surplus
+ax.fill_between(
+    [0, q_eq],
+    [supply_intercept_price, p_eq],
+    [p_eq, p_eq],
+    alpha=0.3,
+    label="Producer Surplus"
+)
 ax.set_title("Supply and Demand")
 ax.set_xlabel("Quantity")
 ax.set_ylabel("Price")
@@ -45,6 +70,8 @@ ax.grid(True)
 st.pyplot(fig)
 st.subheader("What this means")
 st.write(
-    "The equilibrium is where the quantity consumers want to buy equals the quantity producers want to sell."
+    "The equilibrium is where quantity demanded equals quantity supplied. "
+    "Consumer surplus measures the benefit buyers receive when they pay less than what they were willing to pay. "
+    "Producer surplus measures the benefit sellers receive when they sell above their minimum acceptable price."
 )
 st.caption("EconLab • Interactive Economics Simulator")
