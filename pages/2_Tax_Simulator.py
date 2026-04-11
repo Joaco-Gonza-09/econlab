@@ -128,7 +128,18 @@ ax.annotate(
 
 # tax wedge line
 ax.vlines(q_tax, p_seller, p_buyer, colors="gray", linestyles="dotted", label="Tax wedge")
+# deadweight loss triangle
+if q_tax < q_eq:
+    demand_price_at_q_tax = (a - q_tax) / b
+    supply_price_at_q_tax = (q_tax - c) / d
 
+    ax.fill(
+        [q_tax, q_eq, q_tax],
+        [demand_price_at_q_tax, p_eq, supply_price_at_q_tax],
+        alpha=0.3,
+        label="Deadweight Loss"
+    )
+    
 ax.set_title("Effect of a Per-Unit Tax")
 ax.set_xlabel("Quantity")
 ax.set_ylabel("Price")
