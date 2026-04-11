@@ -37,6 +37,8 @@ if q_tax < 0:
 
 tax_revenue = tax * q_tax
 
+deadweight_loss = 0.5 * (q_eq - q_tax) * tax
+
 # tax incidence
 consumer_burden = p_buyer - p_eq
 producer_burden = p_eq - p_seller
@@ -57,6 +59,7 @@ with col2:
     st.write(f"**Seller Price:** {p_seller:.2f}")
     st.write(f"**Quantity Traded:** {q_tax:.2f}")
     st.write(f"**Tax Revenue:** {tax_revenue:.2f}")
+    st.write(f"**Deadweight Loss:** {deadweight_loss:.2f}")
 
 st.subheader("Tax Incidence")
 
@@ -137,6 +140,11 @@ st.pyplot(fig)
 st.subheader("What this means")
 st.write(
     "A per-unit tax creates a wedge between the price buyers pay and the price sellers receive. "
-    "As the tax increases, quantity traded usually falls, and the government collects tax revenue."
+    "As the tax increases, quantity traded usually falls, the government collects tax revenue, "
+    "and some mutually beneficial trades no longer happen. That lost value is called deadweight loss."
 )
+if deadweight_loss > 0:
+    st.info("Because the tax reduces quantity traded, the market loses some total welfare.")
+else:
+    st.info("With zero tax, there is no deadweight loss.")
 st.caption("EconLab • Interactive Economics Simulator")
