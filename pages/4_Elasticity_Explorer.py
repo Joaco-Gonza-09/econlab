@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 st.set_page_config(page_title="Elasticity Explorer", page_icon="📊", layout="wide")
 
 st.title("Elasticity Explorer")
+st.info("This module shows how responsiveness to price changes affects market outcomes and tax incidence.")
 st.write("Explore how slope affects demand, supply, and likely tax incidence.")
 
 # sliders

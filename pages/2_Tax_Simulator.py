@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 st.set_page_config(page_title="Tax Simulator", page_icon="💰", layout="wide")
 
 st.title("Tax Simulator")
+st.info("This module shows how a per-unit tax changes prices, quantity traded, tax revenue, and tax burden.")
 st.write("Explore how a per-unit tax changes market outcomes.")
 
 # sliders

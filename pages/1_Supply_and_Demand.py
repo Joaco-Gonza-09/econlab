@@ -3,6 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 st.title("EconLab - First Test")
+st.info("This module shows how buyers and sellers interact to determine equilibrium price and quantity.")
 
 # sliders
 a = st.slider("Demand intercept", 50.0, 200.0, 100.0)
