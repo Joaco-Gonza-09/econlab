@@ -49,6 +49,8 @@ consumer_surplus_after = 0.5 * q_tax * (demand_intercept_price - p_buyer)
 producer_surplus_after = 0.5 * q_tax * (p_seller - supply_intercept_price)
 
 total_surplus_after = consumer_surplus_after + producer_surplus_after + tax_revenue
+total_surplus_before = consumer_surplus_before + producer_surplus_before
+welfare_loss = total_surplus_before - total_surplus_after
 
 # tax incidence
 consumer_burden = p_buyer - p_eq
@@ -98,6 +100,23 @@ elif d < b:
     st.caption("Supply is relatively inelastic, so producers bear more of the tax.")
 else:
     st.caption("Demand and supply have similar elasticity, so the burden is shared.")
+
+st.subheader("Welfare Summary")
+
+col5, col6, col7 = st.columns(3)
+
+with col5:
+    st.metric("Total Surplus Before Tax", f"{total_surplus_before:.2f}")
+
+with col6:
+    st.metric("Total Surplus After Tax", f"{total_surplus_after:.2f}")
+
+with col7:
+    st.metric("Welfare Lost", f"{welfare_loss:.2f}")
+if welfare_loss > 0:
+    st.warning("The tax reduces total welfare because some beneficial trades no longer occur.")
+else:
+    st.info("With zero tax, total welfare is not reduced.")
 
 # graph
 max_price = max(20, p_eq * 2, p_buyer * 2)
