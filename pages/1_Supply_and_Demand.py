@@ -77,4 +77,10 @@ st.write(
     "Producer surplus measures the benefit sellers receive when they sell above their minimum acceptable price. "
     "Total surplus is the sum of consumer and producer surplus, and it represents the total gains from trade in the market."
 )
+
+st.markdown("---")
+st.subheader("Next Step")
+st.write("Now explore how government intervention changes market outcomes.")
+st.page_link("pages/2_Tax_Simulator.py", label="Go to Tax Simulator", icon="💰")
+
 st.caption("EconLab • Interactive Economics Simulator")

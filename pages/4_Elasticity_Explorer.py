@@ -87,6 +87,15 @@ st.write(
     "Elasticity describes how strongly buyers or sellers respond to changes in price. "
     "When one side of the market is less responsive, that side usually bears more of the tax burden."
 )
+st.markdown("---")
+st.subheader("Explore More")
+st.write("Go back to earlier modules to see how elasticity affects taxes and market outcomes.")
+col1, col2 = st.columns(2)
+
+with col1:
+    st.page_link("pages/2_Tax_Simulator.py", label="Back to Tax Simulator", icon="💰")
+
+with col2:
+    st.page_link("pages/1_Supply_and_Demand.py", label="Back to Supply and Demand", icon="📉")
 
 st.caption("EconLab • Interactive Economics Simulator")
-

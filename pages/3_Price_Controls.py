@@ -138,4 +138,8 @@ else:
     st.write(
         "A binding price floor is set above equilibrium and creates a surplus because quantity supplied exceeds quantity demanded."
     )
+st.markdown("---")
+st.subheader("Next Step")
+st.write("Explore elasticity to understand why different markets react differently.")
+st.page_link("pages/4_Elasticity_Explorer.py", label="Go to Elasticity Explorer", icon="📊")
 st.caption("EconLab • Interactive Economics Simulator")
