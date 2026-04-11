@@ -36,8 +36,19 @@ if q_tax < 0:
     q_tax = 0
 
 tax_revenue = tax * q_tax
-
 deadweight_loss = 0.5 * (q_eq - q_tax) * tax
+
+# surplus calculations
+demand_intercept_price = a / b
+supply_intercept_price = -c / d
+
+consumer_surplus_before = 0.5 * q_eq * (demand_intercept_price - p_eq)
+producer_surplus_before = 0.5 * q_eq * (p_eq - supply_intercept_price)
+
+consumer_surplus_after = 0.5 * q_tax * (demand_intercept_price - p_buyer)
+producer_surplus_after = 0.5 * q_tax * (p_seller - supply_intercept_price)
+
+total_surplus_after = consumer_surplus_after + producer_surplus_after + tax_revenue
 
 # tax incidence
 consumer_burden = p_buyer - p_eq
@@ -52,14 +63,19 @@ with col1:
     st.markdown("### Before Tax")
     st.write(f"**Equilibrium Price:** {p_eq:.2f}")
     st.write(f"**Equilibrium Quantity:** {q_eq:.2f}")
+    st.write(f"**Consumer Surplus:** {consumer_surplus_before:.2f}")
+    st.write(f"**Producer Surplus:** {producer_surplus_before:.2f}")
 
 with col2:
     st.markdown("### After Tax")
     st.write(f"**Buyer Price:** {p_buyer:.2f}")
     st.write(f"**Seller Price:** {p_seller:.2f}")
     st.write(f"**Quantity Traded:** {q_tax:.2f}")
+    st.write(f"**Consumer Surplus:** {consumer_surplus_after:.2f}")
+    st.write(f"**Producer Surplus:** {producer_surplus_after:.2f}")
     st.write(f"**Tax Revenue:** {tax_revenue:.2f}")
     st.write(f"**Deadweight Loss:** {deadweight_loss:.2f}")
+    st.metric("Total Surplus After Tax", f"{total_surplus_after:.2f}")
 
 st.subheader("Tax Incidence")
 
@@ -151,8 +167,12 @@ st.pyplot(fig)
 st.subheader("What this means")
 st.write(
     "A per-unit tax creates a wedge between the price buyers pay and the price sellers receive. "
-    "As the tax increases, quantity traded usually falls, the government collects tax revenue, "
-    "and some mutually beneficial trades no longer happen. That lost value is called deadweight loss."
+    "As the tax increases, quantity traded falls, consumer surplus and producer surplus shrink, "
+    "the government collects tax revenue, and some total welfare disappears as deadweight loss."
+)
+st.info(
+    "After tax, total surplus is equal to consumer surplus + producer surplus + tax revenue. "
+    "Deadweight loss is the part of total welfare that the market loses because fewer mutually beneficial trades happen."
 )
 if deadweight_loss > 0:
     st.info("Because the tax reduces quantity traded, the market loses some total welfare.")
