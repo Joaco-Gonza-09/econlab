@@ -21,11 +21,13 @@ supply_intercept_price = -c / d
 
 consumer_surplus = 0.5 * q_eq * (demand_intercept_price - p_eq)
 producer_surplus = 0.5 * q_eq * (p_eq - supply_intercept_price)
+total_surplus = consumer_surplus + producer_surplus
 
 st.write(f"Equilibrium Price: {p_eq:.2f}")
 st.write(f"Equilibrium Quantity: {q_eq:.2f}")
 st.write(f"**Consumer Surplus:** {consumer_surplus:.2f}")
 st.write(f"**Producer Surplus:** {producer_surplus:.2f}")
+st.metric("Total Surplus", f"{total_surplus:.2f}")
 
 # graph
 prices = np.linspace(0, p_eq * 2, 100)
@@ -72,6 +74,7 @@ st.subheader("What this means")
 st.write(
     "The equilibrium is where quantity demanded equals quantity supplied. "
     "Consumer surplus measures the benefit buyers receive when they pay less than what they were willing to pay. "
-    "Producer surplus measures the benefit sellers receive when they sell above their minimum acceptable price."
+    "Producer surplus measures the benefit sellers receive when they sell above their minimum acceptable price. "
+    "Total surplus is the sum of consumer and producer surplus, and it represents the total gains from trade in the market."
 )
 st.caption("EconLab • Interactive Economics Simulator")
