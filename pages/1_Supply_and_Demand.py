@@ -2,7 +2,7 @@ import streamlit as st
 import numpy as np
 import matplotlib.pyplot as plt
 
-st.title("EconLab - First Test")
+st.title("Supply and Demand")
 st.info("This module shows how buyers and sellers interact to determine equilibrium price and quantity.")
 
 # sliders

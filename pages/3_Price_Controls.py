@@ -3,9 +3,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 st.set_page_config(page_title="Price Controls", page_icon="🏷️", layout="wide")
-st.info("This module explores how price ceilings and price floors can create shortages or surpluses.")
 st.title("Price Controls")
-
+st.info("This module explores how price ceilings and price floors can create shortages or surpluses.")
 st.write("Explore how price ceilings and price floors affect market outcomes.")
 
 # sliders
