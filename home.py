@@ -28,7 +28,7 @@ with col2:
     st.page_link("pages/4_Elasticity_Explorer.py", label="Elasticity Explorer", icon="📊")
     st.write("Compare elastic vs inelastic markets.")
    
-    st.page_link("pages/5_shock_simulator.py", label="Shock Simulator", icon="⚡")
+    st.page_link("pages/5_Shock_Simulator.py", label="Shock Simulator", icon="⚡")
     st.write("See how shifts in supply and demand change equilibrium.")
 st.markdown("---")
 
